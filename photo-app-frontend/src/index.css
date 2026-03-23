@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: #1a1a1a;
+    font-family: 'DM Sans', sans-serif;
+  }
+}
+
+@layer components {
+  .screen {
+    @apply relative flex flex-col bg-nex-bg overflow-hidden;
+    width: 100%;
+    width: min(100%, 430px);
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0 auto;
+  }
+
+  .btn-primary {
+    @apply w-full py-4 bg-nex-btn text-white font-display font-medium text-base
+           tracking-wide transition-all duration-200 active:scale-[0.98]
+           hover:bg-nex-btn-hover select-none;
+  }
+
+  .btn-secondary {
+    @apply w-full py-4 bg-transparent border border-nex-btn text-nex-btn
+           font-display font-medium text-base tracking-wide transition-all
+           duration-200 active:scale-[0.98] hover:bg-nex-surface select-none;
+  }
+
+  .input-field {
+    @apply w-full bg-nex-bg-dark text-white placeholder-nex-text-muted
+           px-4 py-3 text-sm font-body border-0 outline-none
+           focus:ring-1 focus:ring-nex-accent transition-all duration-200;
+  }
+
+  .nex-header {
+    @apply flex items-center justify-between px-6 py-4 border-b border-nex-border;
+  }
+
+  .logo-box {
+    @apply border border-current px-1.5 py-0.5 text-xs font-mono font-medium tracking-tight;
+  }
+}
+
+@keyframes shutter {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.shutter-flash {
+  animation: shutter 0.5s ease forwards;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d0cfc9;
+  border-radius: 2px;
+}
